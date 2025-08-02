@@ -1,0 +1,22 @@
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity TwoMux is
+    port (
+        X    : in STD_LOGIC_VECTOR(3 downto 0);
+        Y    : in STD_LOGIC_VECTOR(3 downto 0);
+		  SEL  : in STD_logic_vector(1 downto 0);
+        OUTPUT   : out STD_LOGIC_VECTOR(3 downto 0);
+    );
+end TwoMux;
+
+architecture behv of TwoMux is
+begin
+    process(X, Y, SEL)
+    begin
+        case SEL is
+            when "00" => OUTPUT <= X
+            when others => OUTPUT <=Y
+        end case;
+    end process;
+end behv;

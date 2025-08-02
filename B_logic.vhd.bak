@@ -1,0 +1,19 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity B_logic is
+    port (
+        B    : in STD_LOGIC_VECTOR(3 downto 0);
+        SEL  : in STD_LOGIC_VECTOR(1 downto 0);
+        B_mod : out STD_LOGIC_VECTOR(3 downto 0)
+    );
+end B_logic;
+
+architecture behv of B_logic is
+begin
+process(B, SEL)
+	case SEL(0) is
+    when '1' => B_mod <= Not B
+	 when others => B_mod <= B
+end behv;

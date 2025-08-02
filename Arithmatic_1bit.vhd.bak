@@ -1,0 +1,52 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity Arithmatic_1bit is
+    port (
+        A    : in STD_LOGIC;
+        B    : in STD_LOGIC;
+        SEL  : in STD_LOGIC;  
+        RES  : out STD_LOGIC;
+        Cout : out STD_LOGIC
+    );
+end Arithmatic_1bit;
+
+architecture behv of Arithmatic_1bit is
+
+    component Full_adder
+        port (
+            A, B, Cin : in STD_LOGIC;
+            S, Cout   : out STD_LOGIC
+        );
+    end component;
+	 
+	 component B_logic
+		port (
+				B, SEL : in STD_LOGIC;
+				B_mod : out STD_LOGIC
+				);
+		end component		
+ 
+	 
+    signal MB : STD_LOGIC;
+
+
+begin
+	 BL: B_logic
+		  port map(
+				B => B
+				SEL => SEL
+				B_mod => MB
+		  ) 
+	 
+	 FA: Full_adder
+        port map (
+            A    => A,
+            MB   => B,
+            Cin  => Cin, 
+            S    => RES,
+            Cout => Cout
+        );
+
+end behv;
